@@ -1295,6 +1295,9 @@ Object.assign(LR,{RADIO,openRadio,ped,STOPS,navTo,setCy:v=>cyaw=v,BM,openMap,clo
 </script>
 <div id="ins" hidden><img src="icon-192.png" alt=""><span></span><button hidden>Install</button><button class="x" aria-label="Close">Close</button></div>
 <script>
+/* lrUpd: ask the server which version is live, and reopen on it if this copy is older */
+var LRV='379ae2f6';
+(function(){var q=/[?&]v=([0-9a-f]{8})/.exec(location.search),go=function(){if(!navigator.onLine)return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lane-rush-([0-9a-f]{8})/.exec(t);if(!m||m[1]==LRV||(q&&q[1]==m[1]))return;var L=window.LR;if(L&&L.S&&L.S.mode!='title'&&L.S.mode!='load'&&L.S.mode!='home')return;location.replace(location.pathname+'?v='+m[1])})['catch'](function(){})};go();document.addEventListener('visibilitychange',function(){if(!document.hidden)go()})})();
 (function(){
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')['catch'](function(){});
  var b=document.getElementById('ins'),t=b.children[1],go=b.children[2],x=b.children[3],ev=null,seen=0;
