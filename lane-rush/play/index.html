@@ -64,7 +64,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 #stk.on{opacity:1}#stk svg{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
 #stk i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:radial-gradient(circle at 50% 22%,#fff,#ffffff8c 42%,#ffffff40 75%);border:1px solid #fffc;box-shadow:0 5px 14px #0008}
 #stk.gas i{background:radial-gradient(circle at 50% 22%,#eafff0,#3ddc78 60%,#17984a)}#stk.brk i{background:radial-gradient(circle at 50% 22%,#ffe9e6,#ff5a4a 60%,#b81f18)}
-.thumb #kL,.thumb #kR,.thumb #kG,.thumb #kB,.arrows #stk{display:none!important}
+.thumb #kL,.thumb #kR,.thumb #kG,.arrows #stk{display:none!important}
 .thumb #pad #kN{right:auto;left:18px;bottom:30px;width:76px;height:76px}.thumb #pad #kH{left:20px;bottom:124px;width:72px;height:72px}
 .thumb #gau{left:50%;bottom:44px}
 .thumb.lefty #stk{right:auto;left:16px}.thumb.lefty #pad #kN{left:auto;right:18px}.thumb.lefty #pad #kH{left:auto;right:20px}
@@ -94,7 +94,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
   <button id="kR" class="gl" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
   <button id="kH" class="gl sh">Drift</button>
   <button id="kN" class="gl" aria-label="Nitro"><svg viewBox="0 0 24 24"><path d="M13 2 5 13.500h6L10 22l9-12h-6.500z" fill="currentColor"/></svg></button>
-  <button id="kB" class="gl" aria-label="Brake and reverse"><svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8"/></svg></button>
+  <button id="kB" class="gl" aria-label="Brake and reverse"><svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8"/></svg><span>Brake</span></button>
   <button id="kG" class="gl" aria-label="Accelerate"><svg viewBox="0 0 24 24"><path d="m4 15 8-8 8 8"/></svg></button>
 </div>
 <style>
@@ -192,6 +192,8 @@ html.rot .sheet,html.rot .sheet *{touch-action:pan-x pan-y}
 #fare{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}#fare::before,#fare::after{display:none}#fare em:nth-of-type(2){display:none}#fare b,#fare em,#fare strong{text-shadow:0 1px 3px #000c,0 0 8px #0006}#fare i{height:3px;margin-top:3px;background:#0005}
 @media(min-aspect-ratio:1/1){.rider #info{display:none}#fare{left:122px;top:8px;width:min(268px,calc(calc(var(--vw)*100) - 420px));padding:0 0 0 36px}.rider #nav{left:122px;top:12px}#fare i{margin-left:-34px}.rider #big{top:22%}}
 @media(max-aspect-ratio:1/1){#fare{padding-top:2px}}
+#kB span{display:none}.thumb #kB svg{display:none}.thumb #kB span{display:block;font-weight:700;font-size:17px}.thumb #pad #kB{width:76px;height:76px;right:auto;left:18px;bottom:208px;border-color:#ff5a4c;background:#b3150b66}.thumb #pad #kB.on{background:#e0261a}.thumb.lefty #pad #kB{left:auto;right:18px}
+@media(min-aspect-ratio:1/1){.thumb #pad #kB{left:30px;bottom:116px}.thumb.lefty #pad #kB{right:30px}.thumb.two #pad #kB{left:calc(50% + 168px);right:auto;bottom:20px}.thumb.two.lefty #pad #kB{left:auto;right:calc(50% + 168px)}}
 </style>
 <div id="shop" class="sheet" hidden><h2 id="sh"></h2><div id="sl"></div><button id="sX" class="gl wide">Drive on</button></div>
 <div id="find" class="sheet" hidden><h2>Find the nearest</h2><div id="fl"><button class="gl rc" data-f2="fuel"><b>Petrol station</b><span>Fill the tank or charge up</span></button><button class="gl rc" data-f2="junc"><b>Food junction</b><span>Street food court: dosa, biryani, pani puri</span></button><button class="gl rc" data-f2="stop"><b>Bus and taxi stop</b><span>Pull in and a passenger comes to you</span></button><button class="gl rc" data-f2="food"><b>Darshini</b><span>Coffee, dosa and meals for energy</span></button><button class="gl rc" data-f2="rep"><b>Repair shop</b><span>Fix damage, buy upgrades</span></button><button class="gl rc" data-f2="med"><b>Medical store</b><span>First aid and a doctor</span></button></div><button class="gl wide" data-x>Back</button></div>
@@ -1258,7 +1260,7 @@ function fsBtn(){$('iF').hidden=isFull()&&!document.fullscreenElement&&!document
 function fullTap(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}if(fsOK()&&goFull())return;/* iPhone browsers keep their bars; the home-screen icon is the way round them */if(S.mode!='title'&&!S.paused)pause(1);$('menu').hidden=true;$('fsw').textContent=/claude/.test(location.hostname+document.referrer)?'Do this on the share link: connect-pranav.github.io/Portfolio/lane-rush':'';$('fsh').hidden=false}
 $('iF').onclick=e=>{e.stopPropagation();fullTap()};$('fsX').onclick=e=>{e.stopPropagation();$('fsh').hidden=true;if(S.mode!='title')pause(0)};for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{fsBtn();setTimeout(resize,250)});setTimeout(fsBtn,0);
 function ctlClass(){const b=document.body.classList;b.toggle('thumb',!S.arrows);b.toggle('two',two());b.toggle('arrows',!!S.arrows);b.toggle('lefty',!!(two()?!S.gr:S.lefty))}
-function drawCtl(){ctlClass();$('how').hidden=!!S.arrows;$('hown').textContent=two()?'Put both thumbs anywhere on their own side and slide. Nothing is drawn, so your view stays clear. Bolt is nitro, Drift slides the car.':(S.arrows?'Left thumb steers with the side arrows. Right thumb: up arrow accelerates, down arrow brakes. Slide between them without lifting.':'Put your thumb anywhere on the screen and slide. Nothing is drawn, so your view stays clear. Diagonals steer while you accelerate. Push fully sideways for a tight full turn. Bolt is nitro, Drift slides the car.');
+function drawCtl(){ctlClass();$('how').hidden=!!S.arrows;$('hown').textContent=two()?'Put both thumbs anywhere on their own side and slide. Nothing is drawn, so your view stays clear. Bolt is nitro, Drift slides the car, Brake stops it and then reverses.':(S.arrows?'Left thumb steers with the side arrows. Right thumb: up arrow accelerates, down arrow brakes. Slide between them without lifting.':'Put your thumb anywhere on the screen and slide. Nothing is drawn, so your view stays clear. Diagonals steer while you accelerate. Push fully sideways for a tight full turn. Bolt is nitro, Drift slides the car.');
  $('ctll').replaceChildren(...[['Style',S.arrows?'Arrow buttons':S.one?'One thumb':'Two thumbs',()=>{if(S.arrows){S.arrows=0;S.one=0}else if(S.one)S.arrows=1;else S.one=1}],...(S.arrows?[]:[['Steering',['Soft','Normal','Quick'][S.sens],()=>S.sens=(S.sens+1)%3],[S.one?'Thumb side':'Gas side',(S.one?S.lefty:!S.gr)?'Left':'Right',()=>{if(two())S.gr^=1;else S.lefty^=1}]])].map(o=>{const b=document.createElement('button');b.className='row on';const a=document.createElement('span'),e=document.createElement('em');a.textContent=o[0];e.textContent=o[1];b.append(a,e);b.onclick=()=>{o[2]();save();drawCtl()};return b}))}
 let ctlFirst=0;function showCtl(first){ctlFirst=first;if(first){pause(1)}$('menu').hidden=true;drawCtl();$('ctl').hidden=false}
 $('cOK').onclick=()=>{$('ctl').hidden=true;pause(ctlFirst?0:1)};ctlClass();
@@ -1272,7 +1274,7 @@ function readStick(){const x=stick.x,y=-stick.y,ax=Math.abs(x);S.full=0;/* a wid
 const ped={id:null,y:0,by:0},PR=58;function two(){return !S.arrows&&!S.one}
 function readTwo(){let st=0,gas=0,brk=0;if(stick.id!=null){const ax=Math.abs(stick.x),v=Math.abs(me.vf),k=[.62,.82,1][S.sens];S.full=ax>.95&&v<13?1:0;const hi=S.full||S.hand?1:1/(1+Math.max(0,v-9)*.022);st=Math.sign(stick.x)*Math.pow(clamp((ax-.1)/.86,0,1),[2.1,1.7,1.35][S.sens])*(S.full?1:k*hi)}if(ped.id!=null){const y=-ped.y;if(y>.14)gas=clamp((y-.02)/.6,.35,1);else if(y<-.22)brk=1}return[st,gas,brk]}
 function movePed(Y){let d=Y-ped.by;const m=PR*1.2;if(Math.abs(d)>m){ped.by+=d-Math.sign(d)*m;d=Math.sign(d)*m}ped.y=clamp(d/PR,-1,1);apply()}
-function apply(){if(S.mode=='tour')return;S.full=0;S.st=K.r-K.l;S.gas=K.g;S.brk=K.b;if(stick.id!=null||ped.id!=null){const [a,b,c]=two()?readTwo():readStick();S.st=a||S.st;S.gas=Math.max(b,S.gas);S.brk=c||S.brk}S.hand=K.h;S.wantN=K.n;if(K.n&&S.nitro>.12)S.boost=1;if((K.n||two()&&K.h)&&S.auto==0&&!S.brk)S.gas=1}
+function apply(){if(S.mode=='tour')return;S.full=0;S.st=K.r-K.l;S.gas=K.g;S.brk=K.b;if(stick.id!=null||ped.id!=null){const [a,b,c]=two()?readTwo():readStick();S.st=a||S.st;S.gas=Math.max(b,S.gas);S.brk=c||S.brk}if(K.b)S.gas=0;S.hand=K.h;S.wantN=K.n;if(K.n&&S.nitro>.12)S.boost=1;if((K.n||two()&&K.h)&&S.auto==0&&!S.brk)S.gas=1}
 /* every finger is tracked by position, so sliding from one button to the next works */
 const PK={kL:'l',kR:'r',kG:'g',kB:'b',kH:'h',kN:'n'},fing=new Map();
 function touch(){for(const n in PK)K[PK[n]]=0;for(const p of fing.values()){let best,bd=1e9;for(const n in PK){const r=PK_R[n];if(!r.width)continue;const dx=Math.max(r.left-p.x,0,p.x-r.right),dy=Math.max(r.top-p.y,0,p.y-r.bottom),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=n}}if(bd<26)K[PK[best]]=1}for(const n in PK)$(n).classList.toggle('on',!!K[PK[n]]);apply()}
@@ -1280,7 +1282,7 @@ let PK_R={};const measure=()=>{for(const n in PK)PK_R[n]=rect_($(n))};
 const stk=$('stk'),knob=stk.querySelector('i');
 function drawStick(){const on=stick.id!=null;stk.classList.toggle('on',on);stk.style.translate=on?`${stick.bx-stick.hx}px ${stick.by-stick.hy}px`:'';knob.style.transform=on?`translate(${stick.x*42}px,${stick.y*42}px)`:'';stk.classList.toggle('gas',on&&stick.y<-.2);stk.classList.toggle('brk',on&&stick.y>.32)}
 function moveStick(X_,Y_){let dx=X_-stick.bx,dy=two()?0:Y_-stick.by;const d=Math.hypot(dx,dy);/* the base trails a long drag, so reversing direction is instant */if(d>SR*1.25){const k=(d-SR*1.25)/d;stick.bx+=dx*k;stick.by+=dy*k;dx-=dx*k;dy-=dy*k}const q=Math.max(1,Math.hypot(dx,dy)/SR);stick.x=dx/SR/q;stick.y=dy/SR/q;apply();drawStick()}
-function onButton(x,y){for(const n of['kN','kH']){const r=PK_R[n];if(x>r.left-14&&x<r.right+14&&y>r.top-14&&y<r.bottom+14)return true}return false}
+function onButton(x,y){for(const n of['kN','kH','kB']){const r=PK_R[n];if(r.width&&x>r.left-14&&x<r.right+14&&y>r.top-14&&y<r.bottom+14)return true}return false}
 addEventListener('pointerdown',e=>{if($('pad').hidden||S.paused||S.busy||e.target.closest('#ico,.sheet,#vit,#map,#bm'))return;measure();if(!S.arrows&&!onButton(px_(e),py_(e))){if(two()&&(px_(e)>GW/2)==!!S.gr){if(ped.id==null){ped.id=e.pointerId;ped.by=py_(e);ped.y=0;apply()}return}if(stick.id!=null)return;stk.style.translate='';const r=rect_(stk);Object.assign(stick,{id:e.pointerId,bx:px_(e),by:py_(e),hx:r.left+r.width/2,hy:r.top+r.height/2,x:0,y:0});apply();drawStick();return}fing.set(e.pointerId,{x:px_(e),y:py_(e)});touch()});addEventListener('pointermove',e=>{if(e.pointerId===ped.id){movePed(py_(e));return}if(e.pointerId===stick.id){moveStick(px_(e),py_(e));return}const p=fing.get(e.pointerId);if(p){p.x=px_(e);p.y=py_(e);touch()}});for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===ped.id){ped.id=null;ped.y=0;apply();return}if(e.pointerId===stick.id){stick.id=null;stick.x=stick.y=0;apply();drawStick();return}if(fing.delete(e.pointerId))touch()});
 function release(){fing.clear();ped.id=null;ped.y=0;stick.id=null;stick.x=stick.y=0;drawStick();for(const k in K)K[k]=0;for(const n in PK)$(n).classList.remove('on');apply()}addEventListener('blur',release);addEventListener('contextmenu',e=>e.preventDefault());
 const KM={arrowleft:'l',a:'l',arrowright:'r',d:'r',arrowup:'g',w:'g',arrowdown:'b',s:'b',' ':'h',n:'n',shift:'n'};
@@ -1309,7 +1311,7 @@ Object.assign(LR,{RADIO,openRadio,ped,STOPS,navTo,setCy:v=>cyaw=v,BM,openMap,clo
 <div id="ins" hidden><img src="icon-192.png" alt=""><span></span><button hidden>Install</button><button class="x" aria-label="Close">Close</button></div>
 <script>
 /* lrUpd: ask the server which version is live, and reopen on it if this copy is older */
-var LRV='b8b78dc5';
+var LRV='4c7fba44';
 (function(){var q=/[?&]v=([0-9a-f]{8})/.exec(location.search),go=function(){if(!navigator.onLine)return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lane-rush-([0-9a-f]{8})/.exec(t);if(!m||m[1]==LRV||(q&&q[1]==m[1]))return;var L=window.LR;if(L&&L.S&&L.S.mode!='title'&&L.S.mode!='load'&&L.S.mode!='home')return;location.replace(location.pathname+'?v='+m[1])})['catch'](function(){})};go();document.addEventListener('visibilitychange',function(){if(!document.hidden)go()})})();
 (function(){
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')['catch'](function(){});
