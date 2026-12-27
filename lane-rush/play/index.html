@@ -189,6 +189,9 @@ html.rot .sheet,html.rot .sheet *{touch-action:pan-x pan-y}
 @media(max-height:375px){#how2{height:138px}#how2 u.ud{height:64px}}
 #fsl{margin:4px 0 8px;padding-left:24px;font-size:19px;line-height:1.35;overflow:auto}#fsl li{margin-bottom:8px}#fsw{margin:0 0 6px;font-size:16px;color:#ffffffc4}
 :root{--sl:0px;--sr:0px;--st:0px;--sb:0px}#hud,#pad{left:var(--sl);right:var(--sr);top:var(--st);bottom:var(--sb)}#ico{margin-right:var(--sr);margin-top:var(--st)}#home,#title{border:0 solid transparent;border-width:var(--st) var(--sr) var(--sb) var(--sl);background-origin:border-box}@media(min-aspect-ratio:1/1){#title .logo{font-size:min(calc(var(--vw)*15),calc(var(--vh)*21))}}#mk{margin-left:var(--sl)}#mx,#mp,#mm,#mc_{margin-right:var(--sr)}
+#fare{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}#fare::before,#fare::after{display:none}#fare em:nth-of-type(2){display:none}#fare b,#fare em,#fare strong{text-shadow:0 1px 3px #000c,0 0 8px #0006}#fare i{height:3px;margin-top:3px;background:#0005}
+@media(min-aspect-ratio:1/1){.rider #info{display:none}#fare{left:122px;top:8px;width:min(268px,calc(calc(var(--vw)*100) - 420px));padding:0 0 0 36px}.rider #nav{left:122px;top:12px}#fare i{margin-left:-34px}.rider #big{top:22%}}
+@media(max-aspect-ratio:1/1){#fare{padding-top:2px}}
 </style>
 <div id="shop" class="sheet" hidden><h2 id="sh"></h2><div id="sl"></div><button id="sX" class="gl wide">Drive on</button></div>
 <div id="find" class="sheet" hidden><h2>Find the nearest</h2><div id="fl"><button class="gl rc" data-f2="fuel"><b>Petrol station</b><span>Fill the tank or charge up</span></button><button class="gl rc" data-f2="junc"><b>Food junction</b><span>Street food court: dosa, biryani, pani puri</span></button><button class="gl rc" data-f2="stop"><b>Bus and taxi stop</b><span>Pull in and a passenger comes to you</span></button><button class="gl rc" data-f2="food"><b>Darshini</b><span>Coffee, dosa and meals for energy</span></button><button class="gl rc" data-f2="rep"><b>Repair shop</b><span>Fix damage, buy upgrades</span></button><button class="gl rc" data-f2="med"><b>Medical store</b><span>First aid and a doctor</span></button></div><button class="gl wide" data-x>Back</button></div>
@@ -1306,7 +1309,7 @@ Object.assign(LR,{RADIO,openRadio,ped,STOPS,navTo,setCy:v=>cyaw=v,BM,openMap,clo
 <div id="ins" hidden><img src="icon-192.png" alt=""><span></span><button hidden>Install</button><button class="x" aria-label="Close">Close</button></div>
 <script>
 /* lrUpd: ask the server which version is live, and reopen on it if this copy is older */
-var LRV='41ab1bec';
+var LRV='b8b78dc5';
 (function(){var q=/[?&]v=([0-9a-f]{8})/.exec(location.search),go=function(){if(!navigator.onLine)return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lane-rush-([0-9a-f]{8})/.exec(t);if(!m||m[1]==LRV||(q&&q[1]==m[1]))return;var L=window.LR;if(L&&L.S&&L.S.mode!='title'&&L.S.mode!='load'&&L.S.mode!='home')return;location.replace(location.pathname+'?v='+m[1])})['catch'](function(){})};go();document.addEventListener('visibilitychange',function(){if(!document.hidden)go()})})();
 (function(){
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')['catch'](function(){});
