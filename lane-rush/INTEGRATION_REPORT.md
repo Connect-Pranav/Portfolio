@@ -44,6 +44,8 @@ Built into the existing walking, traffic, police, shop and save code (`roam.js`,
 - **Stations:** four fictional companies with different fuel mixes and prices in every city.
 - **Saved:** position, current and left vehicles, fuel, supplies, wanted level, money and jobs, for each city.
 
+- **3.2:** Get out works at any speed and with a passenger aboard, a Snatch button from the driving seat, fist fights, robbing (`fight.js`, `up34`). Stylised, no blood; school-run and other job passengers are never targets.
+
 Not built: sitting in the front passenger seat of private cars, entering buildings, and detailed interiors seen from outside. Not yet tested on a physical phone.
 
 ## Files changed
