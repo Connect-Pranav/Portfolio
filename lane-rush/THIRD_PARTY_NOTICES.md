@@ -39,6 +39,12 @@ The code is original and follows the published equations.
 - M. Treiber, A. Hennecke, D. Helbing, "Congested traffic states in empirical observations and microscopic simulations", Physical Review E 62 (2000): Intelligent Driver Model.
 - A. Kesting, M. Treiber, D. Helbing, "General lane-changing model MOBIL for car-following models", Transportation Research Record 1999 (2007).
 
+## Live weather
+Current conditions for Bengaluru come from [Open-Meteo.com](https://open-meteo.com/) (data under CC BY 4.0, credited in the
+Time and weather panel). The game asks for one fixed city location, at most about twice an hour, and only while "Live
+Bengaluru" is selected. No key is used. The free service is for **non-commercial use only** and has no uptime promise; a
+commercial release needs their paid plan or another source. Without a connection the game uses typical weather for the month.
+
 ## Live radio
 Stations are third-party internet streams played from their own servers. "Radio Mirchi 98.3" and "93.5 Red FM"
 are listener-run streams and are not connected with the broadcasters whose names they use. Remove or license
