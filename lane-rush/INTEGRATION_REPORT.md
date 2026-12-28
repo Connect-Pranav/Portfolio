@@ -48,6 +48,19 @@ Built into the existing walking, traffic, police, shop and save code (`roam.js`,
 
 Not built: sitting in the front passenger seat of private cars, entering buildings, and detailed interiors seen from outside. Not yet tested on a physical phone.
 
+## Version 3.3: weapons, gangs, roadblocks, phone and story chapter 1
+First playable slice of the open-world brief. Same engine, same save, no new library and no third-party asset (`guns.js`, `chase.js`, `story.js`, `phone.js`, patch `up35`). All models, names, characters and dialogue are original. Backup of 3.2: commit c64159a.
+
+- **Weapons:** bat and three fictional guns with ammunition, magazines, reload and aim lock; vest, ducking, cover behind vehicles. Stylised, no blood. Job passengers cannot be targeted.
+- **Gangs:** three gangs hold corners in each city, fight back, and pay when a corner is cleared.
+- **Police:** roadblock and helicopter from wanted level 4, armed officers from level 4.
+- **Phone:** missions, jobs, map, messages, contacts (car delivery, fuel van), market, clothes, garage, wallet, business, radio, weather.
+- **Story:** six missions, subtitles, objectives, checkpoints, retry, replay, two endings.
+
+Tested in a headless browser: the whole story in Bengaluru, Mumbai, Jaipur and Lucknow by script (the script moves the player between places, so it proves the logic, not the difficulty), 120 of 120 jobs, 60 of 60 passenger trips, saves from 3.2 load, no button overlaps at 6 screen sizes, WebKit runs. Step cost 0.56 to 0.67 ms.
+
+Not built yet: interiors, Kolkata, Pune, Ahmedabad and Kochi, swimming, climbing, ambulance and fire engine, side heists. Not tested on a physical phone.
+
 ## Files changed
 Published: `play/index.html`, `play/sw.js`, `lane-rush.apk`, `index.html`, and the two documents.
 Source modules: `jobs.js`, `hills.js`, `police.js`, `layout.js`, `foot.js`, `garage.js`, `geo.js` and the build patches `up25` to `up29`.
