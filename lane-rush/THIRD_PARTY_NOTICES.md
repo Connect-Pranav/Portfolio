@@ -69,3 +69,7 @@ commercial release needs their paid plan or another source. Without a connection
 Stations are third-party internet streams played from their own servers. "Radio Mirchi 98.3" and "93.5 Red FM"
 are listener-run streams and are not connected with the broadcasters whose names they use. Remove or license
 them before any commercial release.
+
+## Shop names on street boards
+
+Names on shop boards in Bengaluru, Delhi, Chennai, Lucknow and Chandigarh come from OpenStreetMap (ODbL, © OpenStreetMap contributors). Mumbai, Hyderabad and Jaipur use a hand-made list of well-known local shops. They are shown as plain lettering, as on a street map; no logos are copied, big chains and fuel brands are left out, and no shop sponsors or endorses the game. The names belong to their owners and have not been cleared by a lawyer.
