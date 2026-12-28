@@ -32,6 +32,20 @@ traffic police and body animation.
 
 Hunger and health were removed on request.
 
+## Version 3.1: free roam, takeovers and energy
+Built into the existing walking, traffic, police, shop and save code (`roam.js`, `fuel.js`, `shn.js`, patches `up32`, `up33`). No second physics or input engine.
+
+- **On foot:** camera-relative movement, run, jump, free look, doors that open, step-out and sit-down animation.
+- **Vehicles:** parked, left-behind and driven ones, with a wheel of choices (enter, take over, inspect, details, ride along in autos and buses). Security classes, locks, drivers who may resist, witnesses, recent-vehicle history.
+- **Refused:** police vehicles, your own business drivers, and any takeover during a job.
+- **Wanted levels 1 to 5:** 0, 1, 2, 3 and 5 units (4 on phones). Officers chase on foot. Hiding lowers the level one step at a time; changing vehicle unseen helps.
+- **Energy:** petrol, diesel, CNG and electric with own capacity and use. An empty tank cuts the engine and the vehicle coasts.
+- **Emergency supply:** one-use cans, cylinders and charging packs, 3 of each at most, only below 8%, never the wrong kind. A fuel van can be called.
+- **Stations:** four fictional companies with different fuel mixes and prices in every city.
+- **Saved:** position, current and left vehicles, fuel, supplies, wanted level, money and jobs, for each city.
+
+Not built: sitting in the front passenger seat of private cars, entering buildings, and detailed interiors seen from outside. Not yet tested on a physical phone.
+
 ## Files changed
 Published: `play/index.html`, `play/sw.js`, `lane-rush.apk`, `index.html`, and the two documents.
 Source modules: `jobs.js`, `hills.js`, `police.js`, `layout.js`, `foot.js`, `garage.js`, `geo.js` and the build patches `up25` to `up29`.
