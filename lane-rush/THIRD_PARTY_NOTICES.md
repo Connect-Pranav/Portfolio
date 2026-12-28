@@ -1,4 +1,4 @@
-# Third-party notices: Lane Rush Bengaluru / Motorverse Jobs
+# Third-party notices: Bharat Motorverse
 
 Checked on 28 December 2026. This is a developer's record, not legal advice.
 
@@ -12,8 +12,28 @@ Checked on 28 December 2026. This is a developer's record, not legal advice.
 | Baloo Tamma 2 | Fontsource package | SIL OFL 1.1 | Kannada text | `play/LICENSE-baloo.txt` |
 | Four sky photographs, `play/sky-*.jpg` | reduced copies | Recorded as public domain when added | Sky lighting and reflections | None required. **Open point:** the source page was not saved in the project. Confirm it, or replace the files, before any commercial release |
 
+| OpenStreetMap and Overture Maps data for seven more cities | 2025 and 2026 extracts, in `play/city-*.json` | ODbL 1.0 | Streets, buildings, parks, water, place names | Same credit |
+
+### Where the seven other city maps came from
+The map servers were not reachable from the build machine, so the map data was read from public extracts in these
+repositories. Only map data was taken, no program code, models or pictures. The data is OpenStreetMap's (ODbL 1.0); the
+Hyderabad and Jaipur extracts also contain Overture Maps buildings (Microsoft, Google Open Buildings, ODbL / CC BY 4.0).
+
+| City | Extracts used |
+|---|---|
+| Delhi | raghav4/dilli-open-world, adarshcod30/Adaptive-Graph-Search-Suite |
+| Mumbai | menessmaat-stack/bambai-99, lakshya1333/Bombay-Bhaukaal-The-Game, jayprajapati009/mumbai-map |
+| Hyderabad | karthikramx/dwell |
+| Chennai | PariKapoor22/Smart-city-lab-, Afthab-IN/marina-live, PRODHOSH/chennai-diorama |
+| Jaipur | JaNigam/jaipur, krish2105/Jaipur-Traffic-Intelligence-Platform, paperchor01-jpg/jaipur-traffic-ai, adarshcod30/Adaptive-Graph-Search-Suite |
+| Lucknow | geetpurwar/lucknow-map, shuklaharsh2809/lucknow (used to check positions) |
+| Chandigarh | divyasyal/GO-short-Chandigarh-Routing |
+
+Some of these repositories state no licence for their own work. Before a commercial release, rebuild the maps from an
+official OpenStreetMap extract, which is the clean source.
+
 ### OpenStreetMap and the ODbL
-`play/city.json` is a derived database made from OpenStreetMap. It is offered under the
+`play/city.json` and the `play/city-*.json` files are derived databases made from OpenStreetMap. They are offered under the
 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and can be downloaded from the
 `play` folder. Keep the credit visible wherever the game is shown. Shops, depots, passengers and jobs are invented.
 

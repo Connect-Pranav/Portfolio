@@ -1,6 +1,6 @@
 # Repository research and integration report
 
-Lane Rush Bengaluru, 28 December 2026. Licences and credits are in `THIRD_PARTY_NOTICES.md`.
+Bharat Motorverse (formerly Lane Rush Bengaluru), 28 December 2026. Licences and credits are in `THIRD_PARTY_NOTICES.md`.
 
 ## Result
 No code from the eight repositories was added. three.js was already the renderer and stays. The game already had working
@@ -28,6 +28,8 @@ traffic police and body animation.
 4. **Megha Hills**: separate hill region with cliffs, waterfall, wind-blown plants and a summit run.
 5. **Motorverse Jobs**: 60 job types, offers to accept or decline, ratings, career and business. Uses the in-game router.
 
+6. **Eight cities**: Bengaluru, Delhi, Mumbai, Hyderabad, Chennai, Jaipur, Lucknow and Chandigarh, each about 5 by 5 km of real streets, with local signs, landmarks, missions, jobs and weather.
+
 Hunger and health were removed on request.
 
 ## Files changed
@@ -53,7 +55,7 @@ Measured in a headless browser with software rendering. These compare builds; th
 
 ## Remaining work
 - Test on real iPhones and Android phones, especially Megha Hills on older ones.
-- Only central Bengaluru exists. Other cities each need their own map extract and tuning.
+- Roads are flat: flyovers, underpasses and railway crossings are not built. Two-way divided roads are drawn as one street.
+- Outer Jaipur and outer Delhi streets come from a simplified network, so some have no name and slightly straightened bends.
 - A few vehicles can still cross late on very short street pieces inside junctions.
-- Business drivers earn money but are not visible in traffic.
 - Before commercial use: professional trademark search, licensed radio, and a confirmed source for the sky photographs.
